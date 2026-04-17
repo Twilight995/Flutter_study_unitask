@@ -13,10 +13,14 @@ dependencies:
   flutter:
     sdk: flutter
 
+#ui
   cupertino_icons: ^1.0.8
+  lucide_icons_flutter: ^3.1.12
+
+#Core
   go_router: ^17.2.0
   provider: ^6.1.5+1
-  lucide_icons_flutter: ^3.1.12
+  shared_preferences: ^2.5.5
 # 버전 앞에 ^가 붙는 이유 -> "호환되는 최신 버전까지 허용한다는 뜻. "
 # pubspec.yaml -> 패키지 관리 파일
 # pub get -> 패키지 설치

@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:unitask/app/extension/sized_box_extension.dart';
+import 'package:unitask/app/extension/snackbar_extension.dart';
+import 'package:unitask/app/router/app_page.dart';
 import 'package:unitask/ui/common/label_text_filed.dart';
 
 class LoginPage extends StatefulWidget {
@@ -25,19 +28,25 @@ class _LoginPageState extends State<LoginPage> {
           Text('과제 관리를 스마트하게'),
           50.heightBox,
           const LabelTextFiled(
-            label: 'Email',
-            hintText: 'example@university.ac.kr',
+            label: '이메일',
+            hintText: 'example@university.com',
             icon: LucideIcons.mail,
           ),
           20.heightBox,
           const LabelTextFiled(
-            label: 'Password',
-            hintText: '비밀번호를 입력해주세요',
+            label: '비밀번호',
+            hintText: '000000',
             icon: LucideIcons.lockKeyhole,
+            enableObscure: true,
           ),
           Align(
             alignment: Alignment.centerRight,
-            child: TextButton(onPressed: () {}, child: Text('비밀번호 찾기')),
+            child: TextButton(
+              onPressed: () {
+                context.showSnackbar('곧 기능을 출시합니다!');
+              },
+              child: Text('비밀번호 찾기'),
+            ),
           ),
           20.heightBox,
           SizedBox(
@@ -51,7 +60,7 @@ class _LoginPageState extends State<LoginPage> {
             ),
           ),
           20.heightBox,
-          const Row(
+          Row(
             children: [
               Expanded(child: Divider()),
               Text('또는', style: TextStyle(color: Colors.grey)),
@@ -63,7 +72,13 @@ class _LoginPageState extends State<LoginPage> {
             mainAxisSize: MainAxisSize.min,
             children: [
               const Text("계정이 없으신가요? "),
-              TextButton(onPressed: () {}, child: Text("회원가입")),
+              TextButton(
+                onPressed: () {
+                  debugPrint('회원가입 버튼 클릭');
+                  context.pushNamed(AppPage.signup.name);
+                },
+                child: const Text("회원가입"),
+              ),
             ],
           ),
         ],

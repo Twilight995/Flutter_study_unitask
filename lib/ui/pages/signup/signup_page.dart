@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:unitask/app/extension/snackbar_extension.dart';
+import 'package:unitask/services/api_service.dart';
 import 'package:unitask/ui/common/label_text_filed.dart';
 
 class SignupPage extends StatefulWidget {
@@ -15,16 +18,56 @@ class _SignupPageState extends State<SignupPage> {
   final TextEditingController _passwordController = .new();
   final TextEditingController _passwordConfirmController = .new();
 
-  void onSignup() {
-    final name = _nameController.text;
-    final email = _emailController.text;
-    final password = _passwordController.text;
-    final passwordConfirm = _passwordConfirmController.text;
+  bool _loading = false;
 
-    debugPrint('이름: $name');
-    debugPrint('이메일: $email');
-    debugPrint('비밀번호: $password');
-    debugPrint('비밀번호 확인: $passwordConfirm');
+  void _startLoading() => setState(() => _loading = true);
+  void _stopLoading() => setState(() => _loading = false);
+
+  void onSignup() async {
+    final name = _nameController.text.trim();
+    final email = _emailController.text.trim();
+    final password = _passwordController.text.trim();
+    final passwordConfirm = _passwordConfirmController.text.trim();
+
+    if (name.isEmpty ||
+        email.isEmpty ||
+        password.isEmpty ||
+        passwordConfirm.isEmpty) {
+      context.showSnackbar('정보가 올바르지 않습니다.', isError: true);
+      return;
+    }
+
+    if (password != passwordConfirm) {
+      context.showSnackbar('비밀번호가 일치하지 않습니다.', isError: true);
+      return;
+    }
+
+    _startLoading();
+    final signupResult = await ApiService.signup(
+      email: email,
+      password: password,
+      name: name,
+    );
+    _stopLoading();
+
+    if (signupResult == null) {
+      return;
+    }
+    if (!signupResult) {
+      if (mounted) {
+        context.showSnackbar('계정 생성에 실패했습니다.', isError: true);
+      }
+      return;
+    }
+
+    if (mounted) context.pop();
+
+    // await ApiService.signup(email: email, password: password, name: name);
+
+    // debugPrint('이름: $name');
+    // debugPrint('이메일: $email');
+    // debugPrint('비밀번호: $password');
+    // debugPrint('비밀번호 확인: $passwordConfirm');
   }
 
   @override
@@ -94,7 +137,12 @@ class _SignupPageState extends State<SignupPage> {
                   fontSize: 16,
                 ),
               ),
-              child: const Text('계정 만들기'),
+              child: _loading
+                  ? const SizedBox.square(
+                      dimension: 30,
+                      child: CircularProgressIndicator(color: Colors.white),
+                    )
+                  : const Text('계정 만들기'),
             ),
           ],
         ),

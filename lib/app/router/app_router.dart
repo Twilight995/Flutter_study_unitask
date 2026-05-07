@@ -5,16 +5,11 @@ import 'package:unitask/ui/pages/signup/signup_page.dart';
 
 final appRouter = GoRouter(
   initialLocation: AppPage.login.path,
-  routes: [
-    GoRoute(
-      path: AppPage.login.path,
-      name: AppPage.login.name,
-      builder: (context, state) => const LoginPage(),
-    ),
-    GoRoute(
-      path: AppPage.signup.path,
-      name: AppPage.signup.name,
-      builder: (context, state) => const SignupPage(),
-    ),
-  ],
+  routes: AppPage.values.map((e) {
+    return GoRoute(
+      name: e.name,
+      path: e.path,
+      builder: (context, state) => e.page,
+    );
+  }).toList(),
 );

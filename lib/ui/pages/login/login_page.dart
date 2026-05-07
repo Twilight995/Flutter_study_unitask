@@ -4,6 +4,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:unitask/app/extension/sized_box_extension.dart';
 import 'package:unitask/app/extension/snackbar_extension.dart';
 import 'package:unitask/app/router/app_page.dart';
+import 'package:unitask/services/api_service.dart';
 import 'package:unitask/ui/common/label_text_filed.dart';
 
 class LoginPage extends StatefulWidget {
@@ -14,6 +15,41 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
+  final TextEditingController _emailController = .new();
+  final TextEditingController _pwController = .new();
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _pwController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _onLogin() async {
+    final email = _emailController.text.trim();
+    final password = _pwController.text.trim();
+
+    //이메일 /비밀번호 빈값
+    if (email.isEmpty || password.isEmpty) {
+      return context.showSnackbar('이메일 또는 비밀번호를 입력해주세요', isError: true);
+    }
+
+    final response = await ApiService.login(email: email, password: password);
+    //기말 expiresat을 60초로 하면 재인증을 60초마다 해야한다.
+    //로그인 실패 에러스낵바
+    if (response == null) {
+      if (mounted) {
+        context.showSnackbar('로그인을 실패했습니다.', isError: true);
+      }
+      return;
+    }
+
+    // TODO: 로그인 성공 -> 메인화면 이동
+    if (mounted) {
+      context.goNamed(AppPage.home.name);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -30,13 +66,15 @@ class _LoginPageState extends State<LoginPage> {
               ),
               Text('과제 관리를 스마트하게'),
               50.heightBox,
-              const LabelTextFiled(
+              LabelTextFiled(
+                controller: _emailController,
                 label: '이메일',
                 hintText: 'example@university.com',
                 icon: LucideIcons.mail,
               ),
               20.heightBox,
-              const LabelTextFiled(
+              LabelTextFiled(
+                controller: _pwController,
                 label: '비밀번호',
                 hintText: '000000',
                 icon: LucideIcons.lockKeyhole,
@@ -55,7 +93,7 @@ class _LoginPageState extends State<LoginPage> {
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
-                  onPressed: () {},
+                  onPressed: _onLogin,
                   style: ElevatedButton.styleFrom(
                     textStyle: TextStyle(
                       fontWeight: FontWeight.bold,

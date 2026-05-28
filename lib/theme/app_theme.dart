@@ -44,6 +44,7 @@ class AppTheme {
         borderSide: BorderSide.none,
       ),
     ),
+    cardTheme: const CardThemeData(color: Colors.white),
   );
 
   // 새로운 dark 테마

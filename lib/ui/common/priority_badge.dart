@@ -8,7 +8,7 @@ Widget preview() => const Wrap(
   runSpacing: 10,
   children: [
     PriorityBadge(priority: Priority.high),
-    PriorityBadge(priority: Priority.mid),
+    PriorityBadge(priority: Priority.medium),
     PriorityBadge(priority: Priority.low),
   ],
 );
